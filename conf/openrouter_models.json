@@ -609,6 +609,24 @@
       "temperature_constraint": "range",
       "description": "xAI's Grok 4.1 Fast Reasoning via OpenRouter (2M context) with vision and advanced reasoning",
       "intelligence_score": 15
+    },
+    {
+      "model_name": "z-ai/glm-5.2",
+      "aliases": [
+        "glm",
+        "glm-5.2",
+        "glm5.2"
+      ],
+      "context_window": 200000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": false,
+      "supports_json_mode": true,
+      "supports_function_calling": true,
+      "supports_images": false,
+      "max_image_size_mb": 0.0,
+      "supports_temperature": true,
+      "description": "GLM-5.2 (z-ai, open-weight MoE 753B/40B, text-only) - strong open-weight coder; tops Artificial Analysis open-weights index. Emits ~43k output tokens/task (per llm-findings)",
+      "intelligence_score": 14
     }
   ]
 }
