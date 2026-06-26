@@ -625,8 +625,8 @@
       "supports_images": false,
       "max_image_size_mb": 0.0,
       "supports_temperature": true,
-      "description": "GLM-5.2 (z-ai, open-weight MoE 753B/40B, text-only) - strong open-weight coder; tops Artificial Analysis open-weights index. Emits ~43k output tokens/task (per llm-findings)",
-      "intelligence_score": 14
+      "description": "GLM-5.2 (z-ai, open-weight MoE 753B/40B, text-only) - #1 open-weight on Artificial Analysis Intelligence Index (51, 4th overall), #2 Code Arena Frontend. Emits ~43k output tokens/task (per llm-findings)",
+      "intelligence_score": 18
     }
   ]
 }
