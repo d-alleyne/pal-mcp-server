@@ -619,14 +619,241 @@
       ],
       "context_window": 200000,
       "max_output_tokens": 128000,
-      "supports_extended_thinking": false,
+      "supports_extended_thinking": true,
       "supports_json_mode": true,
       "supports_function_calling": true,
       "supports_images": false,
       "max_image_size_mb": 0.0,
       "supports_temperature": true,
-      "description": "GLM-5.2 (z-ai, open-weight MoE 753B/40B, text-only) - #1 open-weight on Artificial Analysis Intelligence Index (51, 4th overall), #2 Code Arena Frontend. Emits ~43k output tokens/task (per llm-findings)",
+      "description": "GLM-5.2 (z-ai, open-weight MoE 753B/40B, text-only) - #1 open-weight on Artificial Analysis Intelligence Index. Output volume is TASK-SHAPE dependent, not a model property: a real code review emitted 2,088 output tokens, not the ~43k once recorded here (retracted 2026-07-22). Price varies ~4x by OpenRouter provider - pin provider.order and read billed usage.cost rather than a headline rate.",
       "intelligence_score": 18
+    },
+    {
+      "model_name": "openai/gpt-5.6-sol",
+      "aliases": [
+        "gpt5.6",
+        "gpt-5.6",
+        "sol",
+        "gpt5.6-sol"
+      ],
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_json_mode": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "max_image_size_mb": 5.0,
+      "supports_temperature": false,
+      "description": "GPT-5.6 Sol (1.05M context) - OpenAI flagship of the Sol/Terra/Luna tier scheme that replaced mini/nano. $5/$30 per MTok. Reasoning model: disable reasoning before benchmarking against non-reasoning incumbents.",
+      "intelligence_score": 19
+    },
+    {
+      "model_name": "openai/gpt-5.6-terra",
+      "aliases": [
+        "terra",
+        "gpt5.6-terra"
+      ],
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_json_mode": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "max_image_size_mb": 5.0,
+      "supports_temperature": false,
+      "description": "GPT-5.6 Terra (1.05M context) - mid tier, $2.50/$15 per MTok. Reasoning model.",
+      "intelligence_score": 18
+    },
+    {
+      "model_name": "openai/gpt-5.6-luna",
+      "aliases": [
+        "luna",
+        "gpt5.6-luna"
+      ],
+      "context_window": 1050000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_json_mode": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "max_image_size_mb": 5.0,
+      "supports_temperature": false,
+      "description": "GPT-5.6 Luna (1.05M context) - cheapest 5.6 tier, $0.50/$3 per MTok as of 2026-07-27 (down from the $1/$6 launch price). Still ~2.5x gpt-5.4-nano on input, so not a nano replacement. Multimodal.",
+      "intelligence_score": 16
+    },
+    {
+      "model_name": "anthropic/claude-opus-4.8",
+      "aliases": [
+        "opus4.8",
+        "claude-opus-4.8"
+      ],
+      "context_window": 1000000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_json_mode": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "max_image_size_mb": 5.0,
+      "supports_temperature": true,
+      "description": "Claude Opus 4.8 (1M context) - $5/$25 per MTok. Uses the post-4.7 tokenizer, which bills ~30% more tokens than pre-4.7 Claude models; state the tokenizer generation in any cost comparison.",
+      "intelligence_score": 19
+    },
+    {
+      "model_name": "anthropic/claude-sonnet-5",
+      "aliases": [
+        "sonnet5",
+        "claude-sonnet-5",
+        "sonnet-5"
+      ],
+      "context_window": 1000000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_json_mode": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "max_image_size_mb": 5.0,
+      "supports_temperature": true,
+      "description": "Claude Sonnet 5 (native 1M context) - $2/$10 per MTok. Mid tier, no mini/nano variant exists.",
+      "intelligence_score": 18
+    },
+    {
+      "model_name": "anthropic/claude-fable-5",
+      "aliases": [
+        "fable",
+        "fable5",
+        "claude-fable-5"
+      ],
+      "context_window": 1000000,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_json_mode": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "max_image_size_mb": 5.0,
+      "supports_temperature": true,
+      "description": "Claude Fable 5 (1M context) - $10/$50 per MTok, always-on adaptive thinking. Post-4.7 tokenizer. Safety classifiers refuse some cyber/bio queries; route those to Opus 4.8 rather than paying for a refusal.",
+      "intelligence_score": 19
+    },
+    {
+      "model_name": "deepseek/deepseek-v4-flash",
+      "aliases": [
+        "deepseek-v4",
+        "deepseek-v4-flash",
+        "dsv4"
+      ],
+      "context_window": 1048576,
+      "max_output_tokens": 393216,
+      "supports_extended_thinking": true,
+      "supports_json_mode": true,
+      "supports_function_calling": false,
+      "supports_images": false,
+      "max_image_size_mb": 0.0,
+      "supports_temperature": false,
+      "description": "DeepSeek V4 Flash (1M context, TEXT-ONLY) - cheapest credible text model at $0.14/$0.28 per MTok, 16 providers. Benchmarked on GlobalRemote's real datasets 2026-07-05: loses both gating axes (category 92.0% vs nano 96.0%; geo 84.6% vs gemini 92.3%). Reasoning model - truncates JSON at low output caps.",
+      "intelligence_score": 15
+    },
+    {
+      "model_name": "deepseek/deepseek-v4-pro",
+      "aliases": [
+        "deepseek-v4-pro"
+      ],
+      "context_window": 1048576,
+      "max_output_tokens": 384000,
+      "supports_extended_thinking": true,
+      "supports_json_mode": true,
+      "supports_function_calling": false,
+      "supports_images": false,
+      "max_image_size_mb": 0.0,
+      "supports_temperature": false,
+      "description": "DeepSeek V4 Pro (1M context, TEXT-ONLY) - $0.435/$0.87 per MTok. Classification identical to Flash; ties Gemini on geo but ~2.6x its cost because it emits large reasoning volume.",
+      "intelligence_score": 17
+    },
+    {
+      "model_name": "qwen/qwen3.6-35b-a3b",
+      "aliases": [
+        "qwen",
+        "qwen3.6",
+        "qwen3.6-35b"
+      ],
+      "context_window": 262144,
+      "max_output_tokens": 262144,
+      "supports_extended_thinking": true,
+      "supports_json_mode": true,
+      "supports_function_calling": false,
+      "supports_images": true,
+      "max_image_size_mb": 5.0,
+      "supports_temperature": false,
+      "description": "Qwen3.6-35B-A3B (262K context, MoE) - $0.14/$1.00 per MTok. GlobalRemote's production third fallback. Benchmarked 2026-07-15: geo 92.3%, matching Claude Haiku 4.5 at ~1/5 the cost. Pin provider.ignore to 'alibaba' (lowercase slug) - the Alibaba endpoint errors mid-generation.",
+      "intelligence_score": 14
+    },
+    {
+      "model_name": "qwen/qwen3.6-plus",
+      "aliases": [
+        "qwen3.6-plus",
+        "qwen-plus"
+      ],
+      "context_window": 1000000,
+      "max_output_tokens": 65536,
+      "supports_extended_thinking": true,
+      "supports_json_mode": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "max_image_size_mb": 5.0,
+      "supports_temperature": true,
+      "description": "Qwen3.6-Plus (1M context) - $0.325/$1.95 per MTok, multimodal. Larger sibling of the 35b-a3b fallback; unbenchmarked on our datasets.",
+      "intelligence_score": 16
+    },
+    {
+      "model_name": "moonshotai/kimi-k3",
+      "aliases": [
+        "kimi",
+        "kimi-k3",
+        "k3"
+      ],
+      "context_window": 1048576,
+      "max_output_tokens": 128000,
+      "supports_extended_thinking": true,
+      "supports_json_mode": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "max_image_size_mb": 5.0,
+      "supports_temperature": false,
+      "description": "Kimi K3 (Moonshot, 1M context) - $3/$15 per MTok, open weights shipped 2026-07-27. DO NOT BENCHMARK IN LAUNCH WEEK: a thin provider set measures one host's deployment rather than the model, and US-host availability is currently shaped by legal caution as much as demand. Re-check the endpoint list in a few weeks.",
+      "intelligence_score": 18
+    },
+    {
+      "model_name": "google/gemini-3.1-pro-preview",
+      "aliases": [
+        "gemini-3.1-pro-or",
+        "gemini3.1-or"
+      ],
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "supports_extended_thinking": true,
+      "supports_json_mode": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "max_image_size_mb": 5.0,
+      "supports_temperature": true,
+      "description": "Gemini 3.1 Pro Preview via OpenRouter (1M context) - $2/$12 per MTok. The direct Gemini provider also serves this model; prefer the direct key unless testing OpenRouter routing.",
+      "intelligence_score": 18
+    },
+    {
+      "model_name": "google/gemini-3.5-flash",
+      "aliases": [
+        "gemini-3.5-flash-or",
+        "flash3.5-or"
+      ],
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "supports_extended_thinking": true,
+      "supports_json_mode": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "max_image_size_mb": 5.0,
+      "supports_temperature": true,
+      "description": "Gemini 3.5 Flash via OpenRouter (1M context) - $1.50/$9 per MTok. Best-in-class on dense vision/OCR (budget-app receipt eval) despite ranking worst on text/JSON extraction; quality flips by modality.",
+      "intelligence_score": 16
     }
   ]
 }
