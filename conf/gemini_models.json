@@ -193,6 +193,45 @@
       "supports_images": true,
       "supports_temperature": true,
       "max_image_size_mb": 20.0
+    },
+    {
+      "model_name": "gemini-3.6-flash",
+      "friendly_name": "Gemini (Flash 3.6)",
+      "aliases": [
+        "flash3.6",
+        "flash-3.6",
+        "gemini-3.6-flash"
+      ],
+      "intelligence_score": 16,
+      "description": "Gemini 3.6 Flash (1M context) - newest Flash generation. $1.50/$7.50 per MTok: same input price as 3.5 Flash and ~17% cheaper on output, so it supersedes 3.5 Flash on cost as well as recency. Unbenchmarked on our datasets.",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true
+    },
+    {
+      "model_name": "gemini-3.5-flash-lite",
+      "friendly_name": "Gemini (Flash Lite 3.5)",
+      "aliases": [
+        "flashlite3.5",
+        "flash-lite-3.5"
+      ],
+      "intelligence_score": 12,
+      "description": "Gemini 3.5 Flash-Lite (1M context) - next generation of the 3.1 Flash-Lite that is the production primary for BOTH job-scout and GlobalRemote. NOT a free upgrade: $0.30/$2.50 per MTok vs 3.1 Flash-Lite's $0.25/$1.50, i.e. 1.2x input and 1.67x output. Benchmark on the gating axes before any swap.",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "supports_extended_thinking": false,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": false,
+      "supports_temperature": true
     }
   ]
 }

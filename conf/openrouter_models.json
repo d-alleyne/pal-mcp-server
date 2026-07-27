@@ -854,6 +854,40 @@
       "supports_temperature": true,
       "description": "Gemini 3.5 Flash via OpenRouter (1M context) - $1.50/$9 per MTok. Best-in-class on dense vision/OCR (budget-app receipt eval) despite ranking worst on text/JSON extraction; quality flips by modality.",
       "intelligence_score": 16
+    },
+    {
+      "model_name": "google/gemini-3.6-flash",
+      "aliases": [
+        "gemini-3.6-flash-or",
+        "flash3.6-or"
+      ],
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "supports_extended_thinking": true,
+      "supports_json_mode": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "max_image_size_mb": 5.0,
+      "supports_temperature": true,
+      "description": "Gemini 3.6 Flash via OpenRouter (1M context) - $1.50/$7.50 per MTok, newest Flash generation. Same input price as 3.5 Flash, ~17% cheaper output.",
+      "intelligence_score": 16
+    },
+    {
+      "model_name": "google/gemini-3.5-flash-lite",
+      "aliases": [
+        "gemini-3.5-flash-lite-or",
+        "flashlite3.5-or"
+      ],
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "supports_extended_thinking": false,
+      "supports_json_mode": true,
+      "supports_function_calling": true,
+      "supports_images": false,
+      "max_image_size_mb": 0.0,
+      "supports_temperature": true,
+      "description": "Gemini 3.5 Flash-Lite via OpenRouter (1M context) - $0.30/$2.50 per MTok. Successor generation to 3.1 Flash-Lite, the production primary for both pipelines, but MORE expensive (1.2x in, 1.67x out). Benchmark before swapping.",
+      "intelligence_score": 12
     }
   ]
 }
