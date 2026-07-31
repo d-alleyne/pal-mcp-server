@@ -9,6 +9,11 @@ from .temperature import RangeTemperatureConstraint, TemperatureConstraint
 
 __all__ = ["ModelCapabilities"]
 
+# Highest raw score get_effective_capability_rank can build before rescaling:
+# 20 (max intelligence_score) * 5, plus the 13 points of capability bonuses below
+# (context 5, output 2, extended thinking 3, function calling 1, JSON 1, images 1).
+_MAX_RAW_CAPABILITY_RANK = 113
+
 
 @dataclass
 class ModelCapabilities:
@@ -78,7 +83,15 @@ class ModelCapabilities:
         return self.temperature_constraint.get_corrected_value(requested_temperature)
 
     def get_effective_capability_rank(self) -> int:
-        """Calculate the runtime capability rank from intelligence + capabilities."""
+        """Calculate the runtime capability rank (0–100) from intelligence + capabilities.
+
+        The raw score is rescaled onto 0–100 rather than clamped. Clamping made every
+        model at ``intelligence_score >= 18`` land on exactly 100 — 16 of the 84
+        configured models, spanning two different curated scores — so the rank could not
+        order frontier models at all, which is the one job it has in auto mode. Rescaling
+        is a monotonic linear map, so it preserves every existing relative judgement and
+        only removes the ceiling artifact.
+        """
 
         # Human signal drives the baseline (1–20 → 5–100 after scaling)
         base_intelligence = self.intelligence_score if self.intelligence_score else 10
@@ -108,7 +121,10 @@ class ModelCapabilities:
         if self.supports_images:
             score += 1
 
-        return max(0, min(100, score))
+        # min() is a guard, not the mechanism: it is unreachable for the bonuses above,
+        # but keeps the 0–100 contract if a future bonus is added without updating
+        # _MAX_RAW_CAPABILITY_RANK.
+        return max(0, min(100, round(score * 100 / _MAX_RAW_CAPABILITY_RANK)))
 
     @staticmethod
     def collect_aliases(model_configs: dict[str, "ModelCapabilities"]) -> dict[str, list[str]]:
