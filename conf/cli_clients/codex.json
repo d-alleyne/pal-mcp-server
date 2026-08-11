@@ -1,15 +1,13 @@
 {
   "name": "codex",
-  "command": "/Users/damienalleyne/.local/share/fnm/aliases/default/bin/codex",
+  "command": "codex",
   "additional_args": [
     "--json",
     "--dangerously-bypass-approvals-and-sandbox",
     "--enable",
     "web_search_request"
   ],
-  "env": {
-    "PATH": "/Users/damienalleyne/.local/share/fnm/aliases/default/bin:/usr/local/bin:/usr/bin:/bin:/opt/homebrew/bin"
-  },
+  "env": {},
   "roles": {
     "default": {
       "prompt_path": "systemprompts/clink/default.txt",
