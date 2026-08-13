@@ -869,7 +869,21 @@
       "supports_images": true,
       "max_image_size_mb": 5.0,
       "supports_temperature": true,
-      "description": "Gemini 3.6 Flash via OpenRouter (1M context) - $1.50/$7.50 per MTok, newest Flash generation. Same input price as 3.5 Flash, ~17% cheaper output.",
+      "description": "Gemini 3.6 Flash via OpenRouter (1M context) - $1.50/$7.50 per MTok, newest Flash generation. Same input price as 3.5 Flash, ~17% cheaper output. Artificial Analysis scores it 52, IDENTICAL to 3.5 Flash: the gain was halved time-per-task and token efficiency, NOT intelligence.",
+      "intelligence_score": 16
+    },
+    {
+      "model_name": "google/gemini-3.7-flash",
+      "aliases": [],
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "supports_extended_thinking": true,
+      "supports_json_mode": true,
+      "supports_function_calling": true,
+      "supports_images": true,
+      "max_image_size_mb": 5.0,
+      "supports_temperature": true,
+      "description": "Gemini 3.7 Flash via OpenRouter (1M context), released 2026-08-13. UNBENCHMARKED - intelligence_score is a placeholder copied from 3.5/3.6, NOT evidence. Deliberately unaliased so nothing routes here by default; name it explicitly to use it. Priced $0.38/$1.88 per MTok on release, but standard and batch tiers are identical, which is the signature of a ~50% launch promo; true list is likely $0.75/$3.75. Benchmark on job-scout F1 against the live Pi5 DB before promoting it over 3.5 Flash. Prior generation (3.5 to 3.6) delivered ZERO intelligence gain, so treat newer-is-smarter as unsupported here.",
       "intelligence_score": 16
     },
     {

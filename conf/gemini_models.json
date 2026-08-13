@@ -50,14 +50,12 @@
       "model_name": "gemini-3.1-pro-preview",
       "friendly_name": "Gemini Pro 3.1 Preview",
       "aliases": [
-        "pro",
-        "gemini-pro",
         "pro-3.1",
         "gemini3.1",
         "gemini-3.1-pro"
       ],
       "intelligence_score": 14,
-      "description": "Gemini 3.1 Pro Preview (1M context) - deep reasoning + thinking; complex problems, architecture, analysis",
+      "description": "Gemini 3.1 Pro Preview (1M context) - LEGACY, do not pick by default. Google shipped no Pro tier after 3.1, and this scores below 3.5/3.6 Flash while costing $2.00/$12.00 per MTok, the most expensive Gemini available. The generic 'pro' and 'gemini-pro' aliases now resolve to gemini-3.5-flash. Use only when you specifically need 3.1 Pro.",
       "context_window": 1048576,
       "max_output_tokens": 65536,
       "max_thinking_tokens": 32768,
@@ -77,7 +75,9 @@
       "aliases": [
         "flash",
         "flash-3.5",
-        "flash3.5"
+        "flash3.5",
+        "pro",
+        "gemini-pro"
       ],
       "intelligence_score": 16,
       "description": "Gemini 3.5 Flash (1M context) - near-Pro coding/reasoning at Flash speed; priced well above 3.1 Flash-Lite",
@@ -204,6 +204,22 @@
       ],
       "intelligence_score": 16,
       "description": "Gemini 3.6 Flash (1M context) - newest Flash generation. $1.50/$7.50 per MTok: same input price as 3.5 Flash and ~17% cheaper on output, so it supersedes 3.5 Flash on cost as well as recency. Unbenchmarked on our datasets.",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "supports_extended_thinking": true,
+      "supports_system_prompts": true,
+      "supports_streaming": true,
+      "supports_function_calling": true,
+      "supports_json_mode": true,
+      "supports_images": true,
+      "supports_temperature": true
+    },
+    {
+      "model_name": "gemini-3.7-flash",
+      "friendly_name": "Gemini (Flash 3.7)",
+      "aliases": [],
+      "intelligence_score": 16,
+      "description": "Gemini 3.7 Flash (1M context), released 2026-08-13, available on Google direct. UNBENCHMARKED - intelligence_score is a placeholder copied from 3.6, NOT evidence. Deliberately unaliased; name it explicitly. NOTE: OpenRouter lists google/gemini-3.7-flash in its catalogue but returns 400 \"not a valid model ID\" as of 2026-08-13, so Google direct is the only working route. Benchmark on job-scout F1 against the live Pi5 DB before promoting over 3.5 Flash: the 3.5->3.6 step delivered ZERO intelligence gain (Artificial Analysis 52 both).",
       "context_window": 1048576,
       "max_output_tokens": 65536,
       "supports_extended_thinking": true,

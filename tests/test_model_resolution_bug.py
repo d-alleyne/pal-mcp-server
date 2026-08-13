@@ -22,21 +22,24 @@ class TestModelResolutionBug:
         self.consensus_tool = ConsensusTool()
 
     def test_openrouter_registry_resolves_gemini_alias(self):
-        """Test that OpenRouter registry properly resolves 'gemini' to 'google/gemini-3-pro-preview'."""
+        """Test that the OpenRouter registry resolves its Gemini aliases to canonical model names."""
         # Test the registry directly
         provider = OpenRouterProvider("test_key")
 
-        # Test alias resolution
-        resolved_model_name = provider._resolve_model_name("gemini")
+        # OpenRouter Gemini entries use '-or' suffixed aliases to stay distinct from the
+        # Google provider's bare aliases, so 'gemini' and 'pro' are deliberately not defined here.
+        resolved_model_name = provider._resolve_model_name("flash3.5-or")
         assert (
-            resolved_model_name == "google/gemini-3-pro-preview"
-        ), f"Expected 'google/gemini-3-pro-preview', got '{resolved_model_name}'"
+            resolved_model_name == "google/gemini-3.5-flash"
+        ), f"Expected 'google/gemini-3.5-flash', got '{resolved_model_name}'"
 
-        # Test that it also works with 'pro' alias
-        resolved_pro = provider._resolve_model_name("pro")
+        resolved_long = provider._resolve_model_name("gemini-3.5-flash-or")
         assert (
-            resolved_pro == "google/gemini-3-pro-preview"
-        ), f"Expected 'google/gemini-3-pro-preview', got '{resolved_pro}'"
+            resolved_long == "google/gemini-3.5-flash"
+        ), f"Expected 'google/gemini-3.5-flash', got '{resolved_long}'"
+
+        # Unknown names must pass through untouched rather than being coerced to a default.
+        assert provider._resolve_model_name("pro") == "pro"
 
     # DELETED: test_provider_registry_returns_openrouter_for_gemini
     # This test had a flawed mock setup - it mocked get_provider() but called get_provider_for_model().

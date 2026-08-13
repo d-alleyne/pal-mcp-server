@@ -271,13 +271,14 @@ class TestProviderIntegration:
         assert provider.validate_model_name("flash")
         assert provider.validate_model_name("gemini-2.5-flash")
 
-        # Should not validate disallowed model
-        assert not provider.validate_model_name("pro")
+        # Should not validate disallowed model. 'pro-3.1' is used rather than the bare 'pro'
+        # because 'pro' now aliases gemini-3.5-flash, which the allowlist above permits.
+        assert not provider.validate_model_name("pro-3.1")
         assert not provider.validate_model_name("gemini-2.5-pro")
 
         # get_capabilities should raise for disallowed model
         with pytest.raises(ValueError) as exc_info:
-            provider.get_capabilities("pro")
+            provider.get_capabilities("pro-3.1")
         assert "not allowed by restriction policy" in str(exc_info.value)
 
     @patch.dict(os.environ, {"GOOGLE_ALLOWED_MODELS": "flash"})
